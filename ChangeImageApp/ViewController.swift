@@ -16,6 +16,37 @@ class ViewController: UIViewController {
         "名廚獲得榮譽獎章", "餐廳為著名機構舉辦宴會", "第十家分店於年底開幕",
     ]
 
+    struct MenuItem {
+        let name: String
+        let imageName: String
+        let price: Int
+        var count: Int = 0
+    }
+    
+    var menus: [[MenuItem]] = [
+        [ // segment 0
+            MenuItem(name: "Ramen Bianca di Neve", imageName: "Main1", price: 1250),
+            MenuItem(name: "Duo Latte & Patatine", imageName: "Combo1",price: 950),
+            MenuItem(name: "Rotolo alla Frutta & Budino Caramello",imageName: "Dessert1", price: 850),
+        ],
+        [ // segment 1
+            MenuItem(name: "Panino di Carne Ricca", imageName: "Main2",price: 1200),
+            MenuItem(name: "Torta al Formaggio & Duo Drink", imageName: "Combo2", price: 1000),
+            MenuItem(name: "Torta al Cioccolato Fondente", imageName: "Dessert2", price: 650),
+        ],
+        [ // segment 2
+            MenuItem(name: "Udon Dorato", imageName: "Main3", price: 1100),
+            MenuItem(name: "Basco Dolce e Cappuccino", imageName: "Combo3", price: 850),
+            MenuItem(name: "Toast al Miele e Burro", imageName: "Dessert3", price: 700),
+        ],
+        [ // position 3
+            MenuItem(name: "Spaghetti alla Mentaiko", imageName: "Main4", price: 1300),
+            MenuItem(name: "Set Dolce Starbucks", imageName: "Combo4", price: 1200),
+            MenuItem(name: "Pain Perdu Classico", imageName: "Dessert4", price: 650),
+        ],
+    ]
+    
+    
     let MenuImage1ImageNames: [String] = [
         "Main1", "Combo1", "Dessert1"
     ]
@@ -88,6 +119,13 @@ class ViewController: UIViewController {
         €6.50
         """
     ]
+    var CountLabels1: [Int] = [ 0, 0, 0]
+    var CountLabels2: [Int] = [ 0, 0, 0]
+    var CountLabels3: [Int] = [ 0, 0, 0]
+    var CountLabels4: [Int] = [ 0, 0, 0]
+
+    
+    
     @IBOutlet weak var HomePageImage: UIImageView!
     @IBOutlet weak var HomePageLabel: UILabel!
     @IBOutlet weak var HomePageImageControl: UIPageControl!
@@ -107,8 +145,20 @@ class ViewController: UIViewController {
     @IBOutlet weak var MenuLabel3: UITextView!
     @IBOutlet weak var MenuLabel4: UITextView!
 
+    
+    @IBOutlet weak var Stepper1: UIStepper!
+    @IBOutlet weak var Stepper2: UIStepper!
+    @IBOutlet weak var Stepper3: UIStepper!
+    @IBOutlet weak var Stepper4: UIStepper!
+    
+    @IBOutlet weak var CountLabel1: UILabel!
+    @IBOutlet weak var CountLabel2: UILabel!
+    @IBOutlet weak var CountLabel3: UILabel!
+    @IBOutlet weak var CountLabel4: UILabel!
+    
     var currentIndex: Int = 0
     var MenuIndex: Int = 0
+    var MenuCount: Int = 0
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -124,6 +174,44 @@ class ViewController: UIViewController {
         ProgressTime.resumeTimer()
         
     }
+
+    func updateMenuUI(for segment: Int) {
+        let items = menus[segment]
+        
+        //傳入圖片與文字
+        MenuImage1.image = UIImage(named: items[0].imageName)
+        MenuLabel1.text = "\(items[0].name)\n\(items[0].price)"
+        
+        MenuImage2.image = UIImage(named: items[1].imageName)
+        MenuLabel2.text = "\(items[1].name)\n\(items[1].price)"
+        
+        MenuImage3.image = UIImage(named: items[2].imageName)
+        MenuLabel3.text = "\(items[2].name)\n\(items[2].price)"
+        
+        MenuImage4.image = UIImage(named: items[3].imageName)
+        MenuLabel4.text = "\(items[3].name)\n\(items[3].price)"
+        
+        let steppers = [Stepper1, Stepper2, Stepper3, Stepper4]
+        let countLabels = [CountLabel1, CountLabel2, CountLabel3, CountLabel4]
+        for i in 0..<3 {
+            steppers[i]?.minimumValue = 0
+            steppers[i]?.maximumValue = 99
+            steppers[i]?.value = Double(items[i].count)
+            countLabels[i]?.text = String("數量：\(items[i].count)")
+        }
+        
+    }
+    
+
+    @IBAction func stepperChanged(_ sender: UIStepper) {
+        //把觸發這個事件的Stepper, 在Storyboard上設定好的tag值取出來，存到index變數中，可用index來對應陣列的第幾個品項
+        let index = sender.tag-1
+        let newCount = Int(sender.value)
+        //menus[]
+        
+        
+    }
+    
 
     func UpdateHomePageImage() {
         HomePageImage.image = UIImage(named: HomePageImageNames[currentIndex])
@@ -164,6 +252,9 @@ class ViewController: UIViewController {
     func ChangeMenu() {
         MenuImage1.image = UIImage(named: MenuImage1ImageNames[MenuIndex])
         MenuLabel1.text = MenuLabel1FoodNames[MenuIndex]
+        
+//        MenuImage1.image = UIImage(named: "\(menus[MenuIndex][1])")
+//        MenuLabel1.text = MenuLabel1FoodNames[MenuIndex]
 
         MenuImage2.image = UIImage(named: MenuImage2ImageNames[MenuIndex])
         MenuLabel2.text = MenuLabel2FoodNames[MenuIndex]

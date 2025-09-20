@@ -16,12 +16,6 @@ class ViewController: UIViewController {
         "名廚獲得榮譽獎章", "餐廳為著名機構舉辦宴會", "第十家分店於年底開幕",
     ]
 
-    struct MenuItem {
-        let name: String
-        let imageName: String
-        let price: Int
-        var count: Int = 0
-    }
     
     var menus: [[MenuItem]] = [
         [ // segment 0
@@ -39,91 +33,64 @@ class ViewController: UIViewController {
             MenuItem(name: "Basco Dolce e Cappuccino", imageName: "Combo3", price: 850),
             MenuItem(name: "Toast al Miele e Burro", imageName: "Dessert3", price: 700),
         ],
-        [ // position 3
+        [ // segment 3
             MenuItem(name: "Spaghetti alla Mentaiko", imageName: "Main4", price: 1300),
             MenuItem(name: "Set Dolce Starbucks", imageName: "Combo4", price: 1200),
             MenuItem(name: "Pain Perdu Classico", imageName: "Dessert4", price: 650),
         ],
     ]
     
-    
-    let MenuImage1ImageNames: [String] = [
+    //食物圖片
+    let FoodImages1: [String] = [
         "Main1", "Combo1", "Dessert1"
     ]
-    let MenuImage2ImageNames: [String] = [
+    let FoodImages2: [String] = [
         "Main2", "Combo2", "Dessert2"
     ]
-    let MenuImage3ImageNames: [String] = [
+    let FoodImages3: [String] = [
         "Main3", "Combo3", "Dessert3"
     ]
-    let MenuImage4ImageNames: [String] = [
+    let FoodImages4: [String] = [
         "Main4", "Combo4", "Dessert4"
     ]
     
-    let MenuLabel1FoodNames: [String] = [
-        """
-        Ramen Bianca di Neve 
-        €12.50
-        """,
-        """
-        Duo Latte & Patatine 
-        €9.50
-        """,
-        """
-        Rotolo alla Frutta & Budino Caramello 
-        €8.50
-        """
+    //食物名字
+    let FoodNames1: [String] = [
+        "Ramen Bianca di Neve ",
+        "Duo Latte & Patatine ",
+        "Rotolo alla Frutta & Budino Caramello "
     ]
 
-    let MenuLabel2FoodNames: [String] = [
-        """
-        Panino di Carne Ricca 
-        €12.00
-        """,
-        """
-        Torta al Formaggio & Duo Drink 
-        €10.00
-        """,
-        """
-        Torta al Cioccolato Fondente 
-        €6.50
-        """
+    let FoodNames2: [String] = [
+        "Panino di Carne Ricca",
+        "Torta al Formaggio & Duo Drink ",
+        "Torta al Cioccolato Fondente "
     ]
 
-    let MenuLabel3FoodNames: [String] = [
-        """
-        Udon Dorato 
-        €11.00
-        """,
-        """
-        Basco Dolce e Cappuccino 
-        €8.50
-        """,
-        """
-        Toast al Miele e Burro 
-        €7.00
-        """
+    let FoodNames3: [String] = [
+        "Udon Dorato ",
+        "Basco Dolce e Cappuccino ",
+        "Toast al Miele e Burro "
     ]
 
-    let MenuLabel4FoodNames: [String] = [
-        """
-        Spaghetti alla Mentaiko 
-        €13.00
-        """,
-        """
-        Set Dolce Starbucks 
-        €12.00
-        """,
-        """
-        Pain Perdu Classico 
-        €6.50
-        """
+    let FoodNames4: [String] = [
+        "Spaghetti alla Mentaiko ",
+        "Set Dolce Starbucks ",
+        "Pain Perdu Classico "
     ]
-    var CountLabels1: [Int] = [ 0, 0, 0]
-    var CountLabels2: [Int] = [ 0, 0, 0]
-    var CountLabels3: [Int] = [ 0, 0, 0]
-    var CountLabels4: [Int] = [ 0, 0, 0]
-
+    
+    let PriceLabels1: [String] = [
+        "500", "700", "250"
+    ]
+    let PriceLabels2: [String] = [
+        "450", "560", "280"
+    ]
+    let PriceLabels3: [String] = [
+        "480", "660", "230"
+    ]
+    let PriceLabels4: [String] = [
+        "550", "720", "200"
+    ]
     
     
     @IBOutlet weak var HomePageImage: UIImageView!
@@ -145,20 +112,50 @@ class ViewController: UIViewController {
     @IBOutlet weak var MenuLabel3: UITextView!
     @IBOutlet weak var MenuLabel4: UITextView!
 
+    //價格label
+    @IBOutlet weak var MainPriceLabel1: UILabel!
+    @IBOutlet weak var MainPriceLabel2: UILabel!
+    @IBOutlet weak var MainPriceLabel3: UILabel!
+    @IBOutlet weak var MainPriceLabel4: UILabel!
     
-    @IBOutlet weak var Stepper1: UIStepper!
-    @IBOutlet weak var Stepper2: UIStepper!
-    @IBOutlet weak var Stepper3: UIStepper!
-    @IBOutlet weak var Stepper4: UIStepper!
+    //UIStepper
+    @IBOutlet weak var MainStepper1: UIStepper!
+    @IBOutlet weak var MainStepper2: UIStepper!
+    @IBOutlet weak var MainStepper3: UIStepper!
+    @IBOutlet weak var MainStepper4: UIStepper!
     
+    //數量label
     @IBOutlet weak var CountLabel1: UILabel!
     @IBOutlet weak var CountLabel2: UILabel!
     @IBOutlet weak var CountLabel3: UILabel!
     @IBOutlet weak var CountLabel4: UILabel!
     
+    @IBOutlet weak var MainQtyLabel1: UILabel!
+    @IBOutlet weak var MainQtyLabel2: UILabel!
+    @IBOutlet weak var MainQtyLabel3: UILabel!
+    @IBOutlet weak var MainQtyLabel4: UILabel!
+    
+    struct MenuItem {
+        let name: String
+        let imageName: String
+        let price: Int
+        var count: Int = 0
+    }
+    
+    var itemCounts: [[Int]] = [
+        
+    ]
+    
+    
+    
+    //計算區
+    @IBOutlet weak var TotalCountLabel: UILabel!
+    @IBOutlet weak var TotalPriceLabel: UILabel!
+    
     var currentIndex: Int = 0
     var MenuIndex: Int = 0
-    var MenuCount: Int = 0
+    
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -178,20 +175,20 @@ class ViewController: UIViewController {
     func updateMenuUI(for segment: Int) {
         let items = menus[segment]
         
-        //傳入圖片與文字
-        MenuImage1.image = UIImage(named: items[0].imageName)
-        MenuLabel1.text = "\(items[0].name)\n\(items[0].price)"
+       
+//        MenuImage1.image = UIImage(named: items[0].imageName)
+//        MenuLabel1.text = "\(items[0].name)\n\(items[0].price)"
+//        
+//        MenuImage2.image = UIImage(named: items[1].imageName)
+//        MenuLabel2.text = "\(items[1].name)\n\(items[1].price)"
+//        
+//        MenuImage3.image = UIImage(named: items[2].imageName)
+//        MenuLabel3.text = "\(items[2].name)\n\(items[2].price)"
+//        
+//        MenuImage4.image = UIImage(named: items[3].imageName)
+//        MenuLabel4.text = "\(items[3].name)\n\(items[3].price)"
         
-        MenuImage2.image = UIImage(named: items[1].imageName)
-        MenuLabel2.text = "\(items[1].name)\n\(items[1].price)"
-        
-        MenuImage3.image = UIImage(named: items[2].imageName)
-        MenuLabel3.text = "\(items[2].name)\n\(items[2].price)"
-        
-        MenuImage4.image = UIImage(named: items[3].imageName)
-        MenuLabel4.text = "\(items[3].name)\n\(items[3].price)"
-        
-        let steppers = [Stepper1, Stepper2, Stepper3, Stepper4]
+        let steppers = [MainStepper1, MainStepper2, MainStepper3, MainStepper4]
         let countLabels = [CountLabel1, CountLabel2, CountLabel3, CountLabel4]
         for i in 0..<3 {
             steppers[i]?.minimumValue = 0
@@ -205,10 +202,9 @@ class ViewController: UIViewController {
 
     @IBAction func stepperChanged(_ sender: UIStepper) {
         //把觸發這個事件的Stepper, 在Storyboard上設定好的tag值取出來，存到index變數中，可用index來對應陣列的第幾個品項
-        let index = sender.tag-1
-        let newCount = Int(sender.value)
+//        let index = sender.tag-1
+//        let newCount = Int(sender.value)
         //menus[]
-        
         
     }
     
@@ -250,20 +246,21 @@ class ViewController: UIViewController {
     }
 
     func ChangeMenu() {
-        MenuImage1.image = UIImage(named: MenuImage1ImageNames[MenuIndex])
-        MenuLabel1.text = MenuLabel1FoodNames[MenuIndex]
-        
-//        MenuImage1.image = UIImage(named: "\(menus[MenuIndex][1])")
-//        MenuLabel1.text = MenuLabel1FoodNames[MenuIndex]
+        MenuImage1.image = UIImage(named: FoodImages1[MenuIndex])
+        MenuLabel1.text = FoodNames1[MenuIndex]
+        MainPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
 
-        MenuImage2.image = UIImage(named: MenuImage2ImageNames[MenuIndex])
-        MenuLabel2.text = MenuLabel2FoodNames[MenuIndex]
+        MenuImage2.image = UIImage(named: FoodImages2[MenuIndex])
+        MenuLabel2.text = FoodNames2[MenuIndex]
+        MainPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
 
-        MenuImage3.image = UIImage(named: MenuImage3ImageNames[MenuIndex])
-        MenuLabel3.text = MenuLabel3FoodNames[MenuIndex]
+        MenuImage3.image = UIImage(named: FoodImages3[MenuIndex])
+        MenuLabel3.text = FoodNames3[MenuIndex]
+        MainPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
         
-        MenuImage4.image = UIImage(named: MenuImage4ImageNames[MenuIndex])
-        MenuLabel4.text = MenuLabel4FoodNames[MenuIndex]
+        MenuImage4.image = UIImage(named: FoodImages4[MenuIndex])
+        MenuLabel4.text = FoodNames4[MenuIndex]
+        MainPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
     }
 
     @IBAction func ChangeMenuSegmented(_ sender: Any) {

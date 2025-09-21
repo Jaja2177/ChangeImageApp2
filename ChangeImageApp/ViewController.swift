@@ -80,19 +80,25 @@ class ViewController: UIViewController {
     ]
     
     let PriceLabels1: [String] = [
-        "500", "700", "250"
+        "500", //Main1
+        "700", //Combe1
+        "250"  //Dessert1
     ]
     let PriceLabels2: [String] = [
-        "450", "560", "280"
+        "450", //Main2
+        "560", //Combo2
+        "280"  //Dessert2
     ]
     let PriceLabels3: [String] = [
-        "480", "660", "230"
+        "480", //Main3
+        "660", //Combo3
+        "230"  //Dessert3
     ]
     let PriceLabels4: [String] = [
-        "550", "720", "200"
+        "550", //Main4
+        "720", //Combo4
+        "200"  //Dessert4
     ]
-    
-    
     @IBOutlet weak var HomePageImage: UIImageView!
     @IBOutlet weak var HomePageLabel: UILabel!
     @IBOutlet weak var HomePageImageControl: UIPageControl!
@@ -112,6 +118,7 @@ class ViewController: UIViewController {
     @IBOutlet weak var MenuLabel3: UITextView!
     @IBOutlet weak var MenuLabel4: UITextView!
 
+    //MainMenu
     //價格label
     @IBOutlet weak var MainPriceLabel1: UILabel!
     @IBOutlet weak var MainPriceLabel2: UILabel!
@@ -125,15 +132,52 @@ class ViewController: UIViewController {
     @IBOutlet weak var MainStepper4: UIStepper!
     
     //數量label
-    @IBOutlet weak var CountLabel1: UILabel!
-    @IBOutlet weak var CountLabel2: UILabel!
-    @IBOutlet weak var CountLabel3: UILabel!
-    @IBOutlet weak var CountLabel4: UILabel!
-    
     @IBOutlet weak var MainQtyLabel1: UILabel!
     @IBOutlet weak var MainQtyLabel2: UILabel!
     @IBOutlet weak var MainQtyLabel3: UILabel!
     @IBOutlet weak var MainQtyLabel4: UILabel!
+    
+    //ComboMenu
+    //價格label
+    @IBOutlet weak var ComboPriceLabel1: UILabel!
+    @IBOutlet weak var ComboPriceLabel2: UILabel!
+    @IBOutlet weak var ComboPriceLabel3: UILabel!
+    @IBOutlet weak var ComboPriceLabel4: UILabel!
+    
+    //UIStepper
+    @IBOutlet weak var ComboStepper1: UIStepper!
+    @IBOutlet weak var ComboStepper2: UIStepper!
+    @IBOutlet weak var ComboStepper3: UIStepper!
+    @IBOutlet weak var ComboStepper4: UIStepper!
+    
+    //數量label
+    @IBOutlet weak var ComboQtyLabel1: UILabel!
+    @IBOutlet weak var ComboQtyLabel2: UILabel!
+    @IBOutlet weak var ComboQtyLabel3: UILabel!
+    @IBOutlet weak var ComboQtyLabel4: UILabel!
+    
+    //DessertMenu
+    //價格label
+    @IBOutlet weak var DessertPriceLabel1: UILabel!
+    @IBOutlet weak var DessertPriceLabel2: UILabel!
+    @IBOutlet weak var DessertPriceLabel3: UILabel!
+    @IBOutlet weak var DessertPriceLabel4: UILabel!
+    
+    //UIStepper
+    @IBOutlet weak var DessertStepper1: UIStepper!
+    @IBOutlet weak var DessertStepper2: UIStepper!
+    @IBOutlet weak var DessertStepper3: UIStepper!
+    @IBOutlet weak var DessertStepper4: UIStepper!
+    
+    //數量label
+    @IBOutlet weak var DessertQtyLabel1: UILabel!
+    @IBOutlet weak var DessertQtyLabel2: UILabel!
+    @IBOutlet weak var DessertQtyLabel3: UILabel!
+    @IBOutlet weak var DessertQtyLabel4: UILabel!
+    
+    @IBOutlet weak var MainMenuPriceQty: UIView!
+    @IBOutlet weak var DessertMenuPriceQty: UIView!
+    @IBOutlet weak var ComboMenuPriceQty: UIView!
     
     struct MenuItem {
         let name: String
@@ -155,6 +199,19 @@ class ViewController: UIViewController {
     var currentIndex: Int = 0
     var MenuIndex: Int = 0
     
+    //產品數量
+    var MainQty1: Int = 0
+    var MainQty2: Int = 0
+    var MainQty3: Int = 0
+    var MainQty4: Int = 0
+    var ComboQty1: Int = 0
+    var ComboQty2: Int = 0
+    var ComboQty3: Int = 0
+    var ComboQty4: Int = 0
+    var DessertQty1: Int = 0
+    var DessertQty2: Int = 0
+    var DessertQty3: Int = 0
+    var DessertQty4: Int = 0
     
 
     override func viewDidLoad() {
@@ -170,43 +227,17 @@ class ViewController: UIViewController {
         ProgressTime.resetsToInitialPageAfterEnd = true
         ProgressTime.resumeTimer()
         
+        MainMenuPriceQty.isHidden = false
+        DessertMenuPriceQty.isHidden = true
+        ComboMenuPriceQty.isHidden = true
+        
+        MainPriceLabel1.text = "NTD.500"
+        MainPriceLabel2.text = "NTD.450"
+        MainPriceLabel3.text = "NTD.480"
+        MainPriceLabel4.text = "NTD.550"
     }
 
-    func updateMenuUI(for segment: Int) {
-        let items = menus[segment]
-        
-       
-//        MenuImage1.image = UIImage(named: items[0].imageName)
-//        MenuLabel1.text = "\(items[0].name)\n\(items[0].price)"
-//        
-//        MenuImage2.image = UIImage(named: items[1].imageName)
-//        MenuLabel2.text = "\(items[1].name)\n\(items[1].price)"
-//        
-//        MenuImage3.image = UIImage(named: items[2].imageName)
-//        MenuLabel3.text = "\(items[2].name)\n\(items[2].price)"
-//        
-//        MenuImage4.image = UIImage(named: items[3].imageName)
-//        MenuLabel4.text = "\(items[3].name)\n\(items[3].price)"
-        
-        let steppers = [MainStepper1, MainStepper2, MainStepper3, MainStepper4]
-        let countLabels = [CountLabel1, CountLabel2, CountLabel3, CountLabel4]
-        for i in 0..<3 {
-            steppers[i]?.minimumValue = 0
-            steppers[i]?.maximumValue = 99
-            steppers[i]?.value = Double(items[i].count)
-            countLabels[i]?.text = String("數量：\(items[i].count)")
-        }
-        
-    }
-    
 
-    @IBAction func stepperChanged(_ sender: UIStepper) {
-        //把觸發這個事件的Stepper, 在Storyboard上設定好的tag值取出來，存到index變數中，可用index來對應陣列的第幾個品項
-//        let index = sender.tag-1
-//        let newCount = Int(sender.value)
-        //menus[]
-        
-    }
     
 
     func UpdateHomePageImage() {
@@ -244,23 +275,48 @@ class ViewController: UIViewController {
         currentIndex = (currentIndex + 1) % HomePageImageNames.count
         UpdateHomePageImage()
     }
-
+    
     func ChangeMenu() {
-        MenuImage1.image = UIImage(named: FoodImages1[MenuIndex])
+        MenuImage1.image = UIImage(named: FoodImages1[MenuIndex]) //Main菜單的第一張
         MenuLabel1.text = FoodNames1[MenuIndex]
-        MainPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
 
         MenuImage2.image = UIImage(named: FoodImages2[MenuIndex])
         MenuLabel2.text = FoodNames2[MenuIndex]
-        MainPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
 
         MenuImage3.image = UIImage(named: FoodImages3[MenuIndex])
         MenuLabel3.text = FoodNames3[MenuIndex]
-        MainPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
         
         MenuImage4.image = UIImage(named: FoodImages4[MenuIndex])
         MenuLabel4.text = FoodNames4[MenuIndex]
+        
+        MainPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
+        MainPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
+        MainPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
         MainPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
+        
+        ComboPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
+        ComboPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
+        ComboPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
+        ComboPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
+        
+        DessertPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
+        DessertPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
+        DessertPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
+        DessertPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
+        
+        if MenuIndex == 0 {
+            MainMenuPriceQty.isHidden = false
+            DessertMenuPriceQty.isHidden = true
+            ComboMenuPriceQty.isHidden = true
+        } else if MenuIndex == 1 {
+            MainMenuPriceQty.isHidden = true
+            DessertMenuPriceQty.isHidden = true
+            ComboMenuPriceQty.isHidden = false
+        } else {
+            MainMenuPriceQty.isHidden = true
+            DessertMenuPriceQty.isHidden = false
+            ComboMenuPriceQty.isHidden = true
+        }
     }
 
     @IBAction func ChangeMenuSegmented(_ sender: Any) {
@@ -268,6 +324,66 @@ class ViewController: UIViewController {
         MenuIndex = MenuSegmentedControl.selectedSegmentIndex
         ChangeMenu()
     }
+    
+    @IBAction func StepperValueChanged(_ sender: Any) {
+        //數量的值＝Stepper的value
+        MainQty1 = Int(MainStepper1.value)
+        MainQty2 = Int(MainStepper2.value)
+        MainQty3 = Int(MainStepper3.value)
+        MainQty4 = Int(MainStepper4.value)
+        ComboQty1 = Int(ComboStepper1.value)
+        ComboQty2 = Int(ComboStepper2.value)
+        ComboQty3 = Int(ComboStepper3.value)
+        ComboQty4 = Int(ComboStepper4.value)
+        DessertQty1 = Int(DessertStepper1.value)
+        DessertQty2 = Int(DessertStepper2.value)
+        DessertQty3 = Int(DessertStepper3.value)
+        DessertQty4 = Int(DessertStepper4.value)
+        
+        //數量的label=數量的值
+        MainQtyLabel1.text = String(MainQty1)
+        MainQtyLabel2.text = String(MainQty2)
+        MainQtyLabel3.text = String(MainQty3)
+        MainQtyLabel4.text = String(MainQty4)
+        ComboQtyLabel1.text = String(ComboQty1)
+        ComboQtyLabel2.text = String(ComboQty2)
+        ComboQtyLabel3.text = String(ComboQty3)
+        ComboQtyLabel4.text = String(ComboQty4)
+        DessertQtyLabel1.text = String(DessertQty1)
+        DessertQtyLabel2.text = String(DessertQty2)
+        DessertQtyLabel3.text = String(DessertQty3)
+        DessertQtyLabel4.text = String(DessertQty4)
+    }
+    
+    @IBAction func ClearButton(_ sender: Any) {
+        MainStepper1.value = 0
+        MainStepper2.value = 0
+        MainStepper3.value = 0
+        MainStepper4.value = 0
+        ComboStepper1.value = 0
+        ComboStepper2.value = 0
+        ComboStepper3.value = 0
+        ComboStepper4.value = 0
+        DessertStepper1.value = 0
+        DessertStepper2.value = 0
+        DessertStepper3.value = 0
+        DessertStepper4.value = 0
+        
+        MainQtyLabel1.text = "0"
+        MainQtyLabel2.text = "0"
+        MainQtyLabel3.text = "0"
+        MainQtyLabel4.text = "0"
+        ComboQtyLabel1.text = "0"
+        ComboQtyLabel2.text = "0"
+        ComboQtyLabel3.text = "0"
+        ComboQtyLabel4.text = "0"
+        DessertQtyLabel1.text = "0"
+        DessertQtyLabel2.text = "0"
+        DessertQtyLabel3.text = "0"
+        DessertQtyLabel4.text = "0"
+        
+    }
+    
 }
 
 #Preview {

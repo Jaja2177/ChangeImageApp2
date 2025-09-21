@@ -382,6 +382,7 @@ class ViewController: UIViewController {
         DessertQtyLabel4.text = "0"
         
         TotalPriceLabel.text = "0"
+        TotalCountLabel.text = "0"
     }
     
 }

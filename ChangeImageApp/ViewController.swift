@@ -17,29 +17,6 @@ class ViewController: UIViewController {
     ]
 
     
-    var menus: [[MenuItem]] = [
-        [ // segment 0
-            MenuItem(name: "Ramen Bianca di Neve", imageName: "Main1", price: 1250),
-            MenuItem(name: "Duo Latte & Patatine", imageName: "Combo1",price: 950),
-            MenuItem(name: "Rotolo alla Frutta & Budino Caramello",imageName: "Dessert1", price: 850),
-        ],
-        [ // segment 1
-            MenuItem(name: "Panino di Carne Ricca", imageName: "Main2",price: 1200),
-            MenuItem(name: "Torta al Formaggio & Duo Drink", imageName: "Combo2", price: 1000),
-            MenuItem(name: "Torta al Cioccolato Fondente", imageName: "Dessert2", price: 650),
-        ],
-        [ // segment 2
-            MenuItem(name: "Udon Dorato", imageName: "Main3", price: 1100),
-            MenuItem(name: "Basco Dolce e Cappuccino", imageName: "Combo3", price: 850),
-            MenuItem(name: "Toast al Miele e Burro", imageName: "Dessert3", price: 700),
-        ],
-        [ // segment 3
-            MenuItem(name: "Spaghetti alla Mentaiko", imageName: "Main4", price: 1300),
-            MenuItem(name: "Set Dolce Starbucks", imageName: "Combo4", price: 1200),
-            MenuItem(name: "Pain Perdu Classico", imageName: "Dessert4", price: 650),
-        ],
-    ]
-    
     //食物圖片
     let FoodImages1: [String] = [
         "Main1", "Combo1", "Dessert1"
@@ -179,18 +156,6 @@ class ViewController: UIViewController {
     @IBOutlet weak var DessertMenuPriceQty: UIView!
     @IBOutlet weak var ComboMenuPriceQty: UIView!
     
-    struct MenuItem {
-        let name: String
-        let imageName: String
-        let price: Int
-        var count: Int = 0
-    }
-    
-    var itemCounts: [[Int]] = [
-        
-    ]
-    
-    
     
     //計算區
     @IBOutlet weak var TotalCountLabel: UILabel!
@@ -231,14 +196,12 @@ class ViewController: UIViewController {
         DessertMenuPriceQty.isHidden = true
         ComboMenuPriceQty.isHidden = true
         
-        MainPriceLabel1.text = "NTD.500"
-        MainPriceLabel2.text = "NTD.450"
-        MainPriceLabel3.text = "NTD.480"
-        MainPriceLabel4.text = "NTD.550"
+        MainPriceLabel1.text = "500"
+        MainPriceLabel2.text = "450"
+        MainPriceLabel3.text = "480"
+        MainPriceLabel4.text = "550"
     }
 
-
-    
 
     func UpdateHomePageImage() {
         HomePageImage.image = UIImage(named: HomePageImageNames[currentIndex])
@@ -289,20 +252,20 @@ class ViewController: UIViewController {
         MenuImage4.image = UIImage(named: FoodImages4[MenuIndex])
         MenuLabel4.text = FoodNames4[MenuIndex]
         
-        MainPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
-        MainPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
-        MainPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
-        MainPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
+        MainPriceLabel1.text = "\(PriceLabels1[MenuIndex])"
+        MainPriceLabel2.text = "\(PriceLabels2[MenuIndex])"
+        MainPriceLabel3.text = "\(PriceLabels3[MenuIndex])"
+        MainPriceLabel4.text = "\(PriceLabels4[MenuIndex])"
         
-        ComboPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
-        ComboPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
-        ComboPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
-        ComboPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
+        ComboPriceLabel1.text = "\(PriceLabels1[MenuIndex])"
+        ComboPriceLabel2.text = "\(PriceLabels2[MenuIndex])"
+        ComboPriceLabel3.text = "\(PriceLabels3[MenuIndex])"
+        ComboPriceLabel4.text = "\(PriceLabels4[MenuIndex])"
         
-        DessertPriceLabel1.text = "NTD.\(PriceLabels1[MenuIndex])"
-        DessertPriceLabel2.text = "NTD.\(PriceLabels2[MenuIndex])"
-        DessertPriceLabel3.text = "NTD.\(PriceLabels3[MenuIndex])"
-        DessertPriceLabel4.text = "NTD.\(PriceLabels4[MenuIndex])"
+        DessertPriceLabel1.text = "\(PriceLabels1[MenuIndex])"
+        DessertPriceLabel2.text = "\(PriceLabels2[MenuIndex])"
+        DessertPriceLabel3.text = "\(PriceLabels3[MenuIndex])"
+        DessertPriceLabel4.text = "\(PriceLabels4[MenuIndex])"
         
         if MenuIndex == 0 {
             MainMenuPriceQty.isHidden = false
@@ -353,6 +316,42 @@ class ViewController: UIViewController {
         DessertQtyLabel2.text = String(DessertQty2)
         DessertQtyLabel3.text = String(DessertQty3)
         DessertQtyLabel4.text = String(DessertQty4)
+        
+        //計算商品數量、總金額
+        CalculateTotalPrice()
+    }
+    
+    func CalculateTotalPrice() {
+        //MainPriceLabel.text是Optional (UILabel.text的型別是String?)
+        //用！強制解包，把String?變成String
+        //Int("字串")會回傳Int?，所以再加一個！把Int?轉成Int
+        let MainPrice1 = Int(MainPriceLabel1.text!)!
+        let MainPrice2 = Int(MainPriceLabel2.text!)!
+        let MainPrice3 = Int(MainPriceLabel3.text!)!
+        let MainPrice4 = Int(MainPriceLabel4.text!)!
+        let ComboPrice1 = Int(ComboPriceLabel1.text!)!
+        let ComboPrice2 = Int(ComboPriceLabel2.text!)!
+        let ComboPrice3 = Int(ComboPriceLabel3.text!)!
+        let ComboPrice4 = Int(ComboPriceLabel4.text!)!
+        let DessertPrice1 = Int(DessertPriceLabel1.text!)!
+        let DessertPrice2 = Int(DessertPriceLabel2.text!)!
+        let DessertPrice3 = Int(DessertPriceLabel3.text!)!
+        let DessertPrice4 = Int(DessertPriceLabel4.text!)!
+        
+        let totalQty = MainQty1 + MainQty2 + MainQty3 + MainQty4 + ComboQty1 + ComboQty2 + ComboQty3 + ComboQty4 + DessertQty1 + DessertQty2 + DessertQty3 + DessertQty4
+        
+        let totalPrice = MainPrice1 * MainQty1 + MainPrice2 * MainQty2 + MainPrice3 * MainQty3 + MainPrice4 * MainQty4 + ComboPrice1 * ComboQty1 + ComboPrice2 * ComboQty2 + ComboPrice3 * ComboQty3 + ComboPrice4 * ComboQty4 + DessertPrice1 * DessertQty1 + DessertPrice2 * DessertQty2 + DessertPrice3 * DessertQty3 + DessertPrice4 * DessertQty4
+        
+        //總價顯示金錢格式
+        let priceformatter = NumberFormatter()
+        priceformatter.numberStyle = .currency
+        priceformatter.maximumFractionDigits = 0
+        let PriceString = priceformatter.string(from: NSNumber(value: totalPrice))!
+        
+        //項目數量、總價字串
+        TotalCountLabel.text = String(totalQty)
+        TotalPriceLabel.text = String(PriceString)
+        
     }
     
     @IBAction func ClearButton(_ sender: Any) {
@@ -382,6 +381,7 @@ class ViewController: UIViewController {
         DessertQtyLabel3.text = "0"
         DessertQtyLabel4.text = "0"
         
+        TotalPriceLabel.text = "0"
     }
     
 }
